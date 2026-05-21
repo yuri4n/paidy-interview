@@ -1,19 +1,16 @@
 package forex.http.clients
 
 import cats.data.NonEmptyList
-import scala.util.control.NoStackTrace
-import org.http4s.client.Client
-import org.http4s.Uri
+import cats.effect.Concurrent
 import cats.syntax.all._
 import forex.config.OneFrameConfig
-import org.http4s.circe.CirceEntityDecoder._
 import io.circe
-import cats.effect.Concurrent
-import org.http4s.Request
+import org.http4s.circe.CirceEntityDecoder._
+import org.http4s.client.Client
 import org.http4s.headers.Authorization
-import org.http4s.AuthScheme
-import org.http4s.Credentials
-import org.http4s.Headers
+import org.http4s.{ AuthScheme, Credentials, Headers, Request, Uri }
+
+import scala.util.control.NoStackTrace
 
 trait OneTimeClient[F[_]] {
   def getRates(pairs: NonEmptyList[(String, String)]): F[OneTimeClient.Error Either NonEmptyList[OneTimeClient.Rate]]
@@ -38,24 +35,27 @@ object OneTimeClient {
     .liftTo[F]
     .map { baseUri =>
       new OneTimeClient[F] {
-        def getRates(pairs: NonEmptyList[(String, String)]): F[Either[Error, NonEmptyList[Rate]]] =
+
+        def getRates(
+            pairs: NonEmptyList[(String, String)]
+        ): F[OneTimeClient.Error Either NonEmptyList[OneTimeClient.Rate]] = {
+          val pairStrs = pairs.map { case (f, t) => s"$f$t" }.toList
+          val request  = Request[F](
+            uri = (baseUri / "rates").setQueryParams(Map("pair" -> pairStrs)),
+            headers = Headers(Authorization(Credentials.Token(AuthScheme.Bearer, cfg.token)))
+          )
+
           client
-            .expect[NonEmptyList[Rate]](
-              Request[F](
-                uri = (baseUri / "rates")
-                  .setQueryParams(Map("pair" -> pairs.map { case (f, t) => s"$f$t" }.toList)),
-                headers = Headers(Authorization(Credentials.Token(AuthScheme.Bearer, cfg.token)))
-              )
-            )
+            .expect[NonEmptyList[OneTimeClient.Rate]](request)
             .attemptT
-            .leftMap[Error] {
-              case e: circe.Error                        => Error.DecodeFailure(e.getMessage)
+            .leftMap[OneTimeClient.Error] {
+              case e: circe.Error                        => OneTimeClient.Error.DecodeFailure(e.getMessage)
               case e: org.http4s.client.UnexpectedStatus =>
-                Error.UnexpectedStatus(e.status.code, e.status.reason)
-              case e => Error.Network(e)
+                OneTimeClient.Error.UnexpectedStatus(e.status.code, e.status.reason)
+              case e => OneTimeClient.Error.Network(e)
             }
             .value
+        }
       }
     }
-
 }
