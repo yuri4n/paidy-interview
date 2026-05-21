@@ -15,7 +15,7 @@ object Dependencies {
     val kindProjector  = "0.13.4"
     val logback        = "1.2.3"
     val scalaCheck     = "1.15.3"
-    val scalaTest      = "3.2.7"
+    val weaver         = "0.6.15"
     val catsScalaCheck = "0.3.2"
   }
 
@@ -49,9 +49,10 @@ object Dependencies {
     lazy val logback = "ch.qos.logback" % "logback-classic" % Versions.logback
 
     // Test
-    lazy val scalaTest      = "org.scalatest"     %% "scalatest"       % Versions.scalaTest
-    lazy val scalaCheck     = "org.scalacheck"    %% "scalacheck"      % Versions.scalaCheck
-    lazy val catsScalaCheck = "io.chrisdavenport" %% "cats-scalacheck" % Versions.catsScalaCheck
+    lazy val weaverCats       = "com.disneystreaming" %% "weaver-cats"       % Versions.weaver
+    lazy val weaverScalaCheck = "com.disneystreaming" %% "weaver-scalacheck" % Versions.weaver
+    lazy val scalaCheck       = "org.scalacheck"      %% "scalacheck"        % Versions.scalaCheck
+    lazy val catsScalaCheck   = "io.chrisdavenport"   %% "cats-scalacheck"   % Versions.catsScalaCheck
   }
 
 }
