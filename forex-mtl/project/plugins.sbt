@@ -1,4 +1,8 @@
-addSbtPlugin("com.lucidchart"   % "sbt-scalafmt-coursier" % "1.16")
-addSbtPlugin("com.timushev.sbt" % "sbt-updates"           % "0.5.3")
-addSbtPlugin("io.spray"         % "sbt-revolver"          % "0.9.1")
-addSbtPlugin("ch.epfl.scala"    % "sbt-scalafix"          % "0.14.6")
+addSbtPlugin("com.lucidchart"    % "sbt-scalafmt-coursier" % "1.16")
+addSbtPlugin("com.timushev.sbt"  % "sbt-updates"           % "0.5.3")
+addSbtPlugin("io.spray"          % "sbt-revolver"          % "0.9.1")
+addSbtPlugin("ch.epfl.scala"     % "sbt-scalafix"          % "0.14.6")
+addSbtPlugin("com.github.sbt"    % "sbt-native-packager"   % "1.10.4")
+
+ThisBuild / libraryDependencySchemes +=
+  "org.scala-lang.modules" %% "scala-xml" % VersionScheme.Always

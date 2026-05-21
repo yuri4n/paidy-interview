@@ -1,7 +1,17 @@
 import Dependencies._
+import com.typesafe.sbt.packager.docker.DockerChmodType
 
 name := "forex"
 version := "1.0.1"
+
+enablePlugins(JavaAppPackaging, DockerPlugin)
+
+Docker / packageName := "forex"
+Docker / version     := version.value
+dockerBaseImage      := "eclipse-temurin:17-jre"
+dockerExposedPorts   := Seq(8080)
+dockerUpdateLatest   := true
+dockerChmodType      := DockerChmodType.UserGroupWriteExecute
 
 inThisBuild(
   Seq(
