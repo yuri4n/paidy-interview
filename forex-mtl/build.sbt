@@ -84,12 +84,18 @@ libraryDependencies ++= Seq(
   Libraries.enumeratum,
   Libraries.enumeratumCirce,
   Libraries.enumeratumCats,
+  Libraries.refined,
+  Libraries.refinedCats,
+  Libraries.refinedPureConfig,
+  Libraries.circeRefined,
+  Libraries.log4catsSlf4j,
   Libraries.logback,
   Libraries.weaverCats           % Test,
   Libraries.weaverScalaCheck     % Test,
   Libraries.scalaCheck           % Test,
   Libraries.catsScalaCheck       % Test,
-  Libraries.enumeratumScalaCheck % Test
+  Libraries.enumeratumScalaCheck % Test,
+  Libraries.refinedScalaCheck    % Test
 )
 
 testFrameworks += new TestFramework("weaver.framework.CatsEffect")

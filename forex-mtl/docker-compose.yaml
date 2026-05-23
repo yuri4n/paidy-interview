@@ -7,8 +7,6 @@ services:
     restart: unless-stopped
 
   forex:
-    # Dockerfile + staged app are produced by `sbt docker:stage`
-    # (sbt-native-packager). Run that first, then `docker compose up --build`.
     build:
       context: ./target/docker/stage
     image: forex:1.0.1
@@ -19,7 +17,6 @@ services:
       ONE_FRAME_PROTOCOL: "http"
       ONE_FRAME_HOST: "one-frame"
       ONE_FRAME_PORT: "8080"
-      ONE_FRAME_TOKEN:
     ports:
-      - "8081:8080"
+      - "8081:8081"
     restart: unless-stopped

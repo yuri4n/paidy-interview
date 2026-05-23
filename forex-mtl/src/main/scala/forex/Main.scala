@@ -1,28 +1,34 @@
 package forex
 
-import scala.concurrent.ExecutionContext
 import cats.effect._
-import forex.config._
-import fs2.Stream
+import cats.syntax.all._
+import forex.config.Config
 import org.http4s.blaze.server.BlazeServerBuilder
+
+import scala.concurrent.ExecutionContext
 
 object Main extends IOApp {
 
   override def run(args: List[String]): IO[ExitCode] =
-    new Application[IO].stream(executionContext).compile.drain.as(ExitCode.Success)
-
+    new Application[IO].run(executionContext)
 }
 
 class Application[F[_]: ConcurrentEffect: Timer] {
 
-  def stream(ec: ExecutionContext): Stream[F, Unit] =
-    for {
-      config <- Config.stream("app")
-      module = new Module[F](config)
-      _ <- BlazeServerBuilder[F](ec)
+  def run(ec: ExecutionContext): F[ExitCode] =
+    Config
+      .stream[F]("app")
+      .compile
+      .lastOrError
+      .flatMap { config =>
+        Module.resource[F](config, ec).use { httpApp =>
+          BlazeServerBuilder[F](ec)
             .bindHttp(config.http.port, config.http.host)
-            .withHttpApp(module.httpApp)
+            .withHttpApp(httpApp)
             .serve
-    } yield ()
-
+            .compile
+            .drain
+        }
+      }
+      .as(ExitCode.Success)
 }

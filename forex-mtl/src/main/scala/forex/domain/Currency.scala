@@ -1,8 +1,7 @@
 package forex.domain
 
 import cats.Show
-import enumeratum.EnumEntry
-import enumeratum.Enum
+import enumeratum.{Enum, EnumEntry}
 
 sealed trait Currency extends EnumEntry
 

@@ -4,7 +4,8 @@ import scala.concurrent.duration.FiniteDuration
 
 case class ApplicationConfig(
     http: HttpConfig,
-    oneFrame: OneFrameConfig
+    oneFrame: OneFrameConfig,
+    cache: CacheConfig
 )
 
 case class HttpConfig(
@@ -18,4 +19,8 @@ final case class OneFrameConfig(
     host: String,
     port: Int,
     token: String
+)
+
+final case class CacheConfig(
+    refreshInterval: FiniteDuration
 )

@@ -1,2 +1,3 @@
 .metals/
 project/**/metals.sbt
+.env

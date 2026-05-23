@@ -12,7 +12,10 @@ object Dependencies {
 
     val enumeratum = "1.7.3"
 
+    val refined = "0.10.3"
+
     val kindProjector  = "0.13.4"
+    val log4cats       = "1.7.0"
     val logback        = "1.2.3"
     val scalaCheck     = "1.15.3"
     val weaver         = "0.6.15"
@@ -42,11 +45,18 @@ object Dependencies {
     lazy val enumeratumCats       = "com.beachape" %% "enumeratum-cats"       % Versions.enumeratum
     lazy val enumeratumScalaCheck = "com.beachape" %% "enumeratum-scalacheck" % Versions.enumeratum
 
+    lazy val refined            = "eu.timepit"            %% "refined"            % Versions.refined
+    lazy val refinedCats        = "eu.timepit"            %% "refined-cats"       % Versions.refined
+    lazy val refinedPureConfig  = "eu.timepit"            %% "refined-pureconfig" % Versions.refined
+    lazy val refinedScalaCheck  = "eu.timepit"            %% "refined-scalacheck" % Versions.refined
+    lazy val circeRefined       = circe("circe-refined")
+
     // Compiler plugins
     lazy val kindProjector = "org.typelevel" %% "kind-projector" % Versions.kindProjector cross CrossVersion.full
 
     // Runtime
-    lazy val logback = "ch.qos.logback" % "logback-classic" % Versions.logback
+    lazy val log4catsSlf4j = "org.typelevel"  %% "log4cats-slf4j"   % Versions.log4cats
+    lazy val logback       = "ch.qos.logback"  % "logback-classic"  % Versions.logback
 
     // Test
     lazy val weaverCats       = "com.disneystreaming" %% "weaver-cats"       % Versions.weaver

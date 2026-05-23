@@ -7,8 +7,8 @@ import forex.config.OneFrameConfig
 import io.circe
 import org.http4s.circe.CirceEntityDecoder._
 import org.http4s.client.Client
-import org.http4s.headers.Authorization
-import org.http4s.{ AuthScheme, Credentials, Headers, Request, Uri }
+import org.http4s.{ Header, Headers, Request, Uri }
+import org.typelevel.ci.CIString
 
 import scala.util.control.NoStackTrace
 
@@ -42,17 +42,18 @@ object OneTimeClient {
           val pairStrs = pairs.map { case (f, t) => s"$f$t" }.toList
           val request  = Request[F](
             uri = (baseUri / "rates").setQueryParams(Map("pair" -> pairStrs)),
-            headers = Headers(Authorization(Credentials.Token(AuthScheme.Bearer, cfg.token)))
+            headers = Headers(Header.Raw(CIString("token"), cfg.token))
           )
 
           client
             .expect[NonEmptyList[OneTimeClient.Rate]](request)
             .attemptT
             .leftMap[OneTimeClient.Error] {
-              case e: circe.Error                        => OneTimeClient.Error.DecodeFailure(e.getMessage)
               case e: org.http4s.client.UnexpectedStatus =>
                 OneTimeClient.Error.UnexpectedStatus(e.status.code, e.status.reason)
-              case e => OneTimeClient.Error.Network(e)
+              case e: org.http4s.DecodeFailure => OneTimeClient.Error.DecodeFailure(e.getMessage)
+              case e: circe.Error              => OneTimeClient.Error.DecodeFailure(e.getMessage)
+              case e                           => OneTimeClient.Error.Network(e)
             }
             .value
         }
