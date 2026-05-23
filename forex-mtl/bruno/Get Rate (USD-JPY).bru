@@ -1,0 +1,30 @@
+meta {
+  name: Get Rate (USD-JPY)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/rates?from=USD&to=JPY
+}
+
+params:query {
+  from: USD
+  to: JPY
+}
+
+assert {
+  res.status: eq 200
+  res.body.from: eq USD
+  res.body.to: eq JPY
+  res.body.price: isNumber
+  res.body.timestamp: isString
+}
+
+tests {
+  test("returns a fresh timestamp (< 5 min old)", function() {
+    const ts = new Date(res.body.timestamp).getTime();
+    const ageMs = Date.now() - ts;
+    expect(ageMs).to.be.lessThan(5 * 60 * 1000);
+  });
+}

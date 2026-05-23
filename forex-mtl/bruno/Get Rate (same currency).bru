@@ -1,0 +1,24 @@
+meta {
+  name: Get Rate (same currency)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/rates?from=USD&to=USD
+}
+
+params:query {
+  from: USD
+  to: USD
+}
+
+docs {
+  Same-currency pair (USD->USD) is not in the cached pair set (refresher skips
+  identity pairs), so the program returns RateNotAvailable. The routes layer
+  rethrows program errors via Sync.fromEither, which Blaze turns into 500.
+}
+
+assert {
+  res.status: eq 500
+}

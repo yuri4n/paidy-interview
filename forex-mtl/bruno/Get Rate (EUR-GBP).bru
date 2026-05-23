@@ -1,0 +1,21 @@
+meta {
+  name: Get Rate (EUR-GBP)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/rates?from=EUR&to=GBP
+}
+
+params:query {
+  from: EUR
+  to: GBP
+}
+
+assert {
+  res.status: eq 200
+  res.body.from: eq EUR
+  res.body.to: eq GBP
+  res.body.price: isNumber
+}

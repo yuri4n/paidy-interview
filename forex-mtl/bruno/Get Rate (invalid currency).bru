@@ -1,0 +1,22 @@
+meta {
+  name: Get Rate (invalid currency)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/rates?from=XXX&to=USD
+}
+
+params:query {
+  from: XXX
+  to: USD
+}
+
+docs {
+  Currency query-param decode fails -> http4s returns 400 Bad Request.
+}
+
+assert {
+  res.status: eq 400
+}

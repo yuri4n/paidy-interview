@@ -1,0 +1,21 @@
+meta {
+  name: Get Rate (missing param)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/rates?from=USD
+}
+
+params:query {
+  from: USD
+}
+
+docs {
+  Missing `to` param -> route doesn't match -> 404.
+}
+
+assert {
+  res.status: eq 404
+}
